@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="Aman Tech Scroll Lab — original experiments in WebGL, scroll choreography and kinetic typography.">
+  <title>Scroll Lab — Aman Tech</title>
+  <link rel="stylesheet" href="./styles/lab.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar"><a class="wordmark" href="./index.html">AMAN<span>TECH</span></a><span class="topnote">INDEPENDENT DIGITAL LAB / 001</span><a class="toplink" href="https://github.com/abuahmad2003sudan-del/Aman-Forge2">SOURCE ↗</a></header>
+  <main>
+    <section class="hero">
+      <canvas id="hero-scene" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow reveal">A STUDY IN DIGITAL MATTER — 2026</p>
+        <h1 class="reveal">The web is<br><em>a moving</em> medium.</h1>
+        <p class="hero-sub reveal">Three original experiments where scroll becomes a camera, a material, and a narrative instrument.</p>
+        <a class="circle-link reveal" href="#projects" aria-label="Explore the projects">EXPLORE <span>↓</span></a>
+      </div>
+      <div class="hero-index">01 / 03</div>
+    </section>
+    <section class="manifesto">
+      <p class="eyebrow">NOT ANOTHER TEMPLATE</p>
+      <p class="manifesto-line">A considered interface is not decoration. It is <span>direction, rhythm, and intent.</span></p>
+    </section>
+    <section id="projects" class="projects">
+      <div class="section-head"><p class="eyebrow">THE EXPERIMENTS</p><span>SELECT A WORLD / 03</span></div>
+      <a class="project-card project-aether" href="./projects/aether.html">
+        <div class="project-art art-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core"></div><div class="orbit-satellite"></div></div>
+        <div class="project-meta"><span>01 — WEBGL / PRODUCT STORY</span><span>OPEN PROJECT ↗</span></div>
+        <h2>AETHER <i>Object Study</i></h2><p>One object. Three dimensions. A camera choreographed by the reader.</p>
+      </a>
+      <a class="project-card project-chroma" href="./projects/chroma.html">
+        <div class="project-art art-chroma" aria-hidden="true"><div class="chroma-disc"></div></div>
+        <div class="project-meta"><span>02 — GLSL / INTERACTIVE MATERIAL</span><span>OPEN PROJECT ↗</span></div>
+        <h2>CHROMA <i>Surface Study</i></h2><p>A living field of light, warped by the distance you travel.</p>
+      </a>
+      <a class="project-card project-field" href="./projects/field-notes.html">
+        <div class="project-art art-type" aria-hidden="true"><span>FORM<br>FOLLOWS<br><i>FEELING.</i></span></div>
+        <div class="project-meta"><span>03 — EDITORIAL / KINETIC TYPE</span><span>OPEN PROJECT ↗</span></div>
+        <h2>FIELD NOTES <i>Type in Motion</i></h2><p>An editorial journey through scale, pace, and horizontal space.</p>
+      </a>
+    </section>
+    <section class="closing"><p class="eyebrow">BUILT TO BE STUDIED / REMIXED / EXTENDED</p><h2>Make the<br><em>interface</em> unforgettable.</h2><a class="text-link" href="https://github.com/abuahmad2003sudan-del/Aman-Forge2/tree/main/showcase/scroll-lab">EXPLORE THE SOURCE ↗</a></section>
+  </main>
+  <footer><span>AMAN TECH © 2026</span><span>ORIGINAL OPEN-SOURCE EXPERIMENTS</span><a href="https://github.com/abuahmad2003sudan-del">GITHUB ↗</a></footer>
+  <script type="module" src="./src/lab.js"></script>
+</body>
+</html>
