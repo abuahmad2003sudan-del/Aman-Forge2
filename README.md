@@ -72,13 +72,25 @@ base44/
   functions/      Server-side request handlers
   shared/         Shared validation, provider and agent logic
 src/
-  components/     Studio and UI components
+  components/     Studio and builder workspace
   pages/          Dashboard, builder, auth and settings pages
   lib/            Preview, auth and app helpers
+showcase/
+  scroll-lab/     Original scroll/WebGL/kinetic typography experiments
 .github/
-  workflows/      CI and CodeQL workflows
+  workflows/      CI, CodeQL and Scroll Lab checks
 .devcontainer/    Codespaces environment
 ```
+
+## Scroll Lab
+
+The public repository includes an independent, original set of browser-native experiments under [`showcase/scroll-lab`](showcase/scroll-lab/README.md):
+
+- AETHER — procedural Three.js object storytelling.
+- CHROMA — a custom GLSL surface driven by scroll progress.
+- FIELD NOTES — kinetic editorial typography with a pinned horizontal sequence.
+
+These are open-source demonstrations, not commissioned client references. The folder contains its own MIT license and a dedicated GitHub Actions workflow for JavaScript syntax and local-link checks. They do not alter the AMAN FORGE app runtime.
 
 ## Security and engineering
 
@@ -100,4 +112,4 @@ src/
 
 ## License
 
-No open-source license has been added yet. All rights remain with the repository owner unless and until a license is explicitly selected.
+No open-source license has been added to the AMAN FORGE application root. All rights remain with the repository owner unless and until a license is explicitly selected. The independent Scroll Lab folder is separately MIT-licensed.
