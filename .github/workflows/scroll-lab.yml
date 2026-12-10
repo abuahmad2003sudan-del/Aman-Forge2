@@ -1,0 +1,31 @@
+name: Scroll Lab Checks
+
+on:
+  push:
+    paths:
+      - 'showcase/scroll-lab/**'
+      - '.github/workflows/scroll-lab.yml'
+  pull_request:
+    paths:
+      - 'showcase/scroll-lab/**'
+      - '.github/workflows/scroll-lab.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          for file in showcase/scroll-lab/src/*.js; do
+            node --check "$file"
+          done
+          node --check showcase/scroll-lab/scripts/check.mjs
+      - name: Check local project links and landmarks
+        run: node showcase/scroll-lab/scripts/check.mjs
