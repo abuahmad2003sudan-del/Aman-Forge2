@@ -33,17 +33,16 @@ if (canvas && !reduced && !/Mobi|Android/i.test(navigator.userAgent)) {
     camera.position.set(0, 0, 8);
     const group = new THREE.Group();
     scene.add(group);
-    const geometry = new THREE.TorusKnotGeometry(1.15, .28, 180, 24, 2, 5);
-    const material = new THREE.MeshPhysicalMaterial({ color: 0xc6f36a, metalness: .72, roughness: .18, clearcoat: 1, clearcoatRoughness: .08, wireframe: false });
-    const knot = new THREE.Mesh(geometry, material);
-    group.add(knot);
+    group.add(new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.15, .28, 180, 24, 2, 5),
+      new THREE.MeshPhysicalMaterial({ color: 0xc6f36a, metalness: .72, roughness: .18, clearcoat: 1, clearcoatRoughness: .08 })
+    ));
     const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1, .008, 8, 180), new THREE.MeshBasicMaterial({ color: 0xc6f36a, transparent: true, opacity: .4 }));
     ring.rotation.x = 1.1;
     group.add(ring);
     const light = new THREE.PointLight(0xe8ffd0, 65, 20);
     light.position.set(3, 3, 4);
-    scene.add(light);
-    scene.add(new THREE.AmbientLight(0x91a38b, 1.2));
+    scene.add(light, new THREE.AmbientLight(0x91a38b, 1.2));
     const pointer = { x: 0, y: 0 };
     window.addEventListener('pointermove', (event) => {
       pointer.x = (event.clientX / innerWidth - .5) * .6;
@@ -51,7 +50,8 @@ if (canvas && !reduced && !/Mobi|Android/i.test(navigator.userAgent)) {
     }, { passive: true });
     let progress = 0;
     if (window.gsap && window.ScrollTrigger) {
-      gsap.to({ value: 0 }, { value: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }, onUpdate() { progress = this.targets()[0].value; } });
+      const state = { value: 0 };
+      gsap.to(state, { value: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }, onUpdate: () => { progress = state.value; } });
     }
     const resize = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -61,7 +61,7 @@ if (canvas && !reduced && !/Mobi|Android/i.test(navigator.userAgent)) {
     new ResizeObserver(resize).observe(canvas);
     let frame = 0;
     const render = () => {
-      if (document.hidden) { frame = requestAnimationFrame(render); return; }
+      if (document.hidden) return;
       group.rotation.y += .002;
       group.rotation.x += (pointer.y + progress * .55 - group.rotation.x) * .025;
       group.rotation.z += (pointer.x - group.rotation.z) * .02;
@@ -69,8 +69,12 @@ if (canvas && !reduced && !/Mobi|Android/i.test(navigator.userAgent)) {
       renderer.render(scene, camera);
       frame = requestAnimationFrame(render);
     };
+    const onVisibility = () => {
+      cancelAnimationFrame(frame);
+      if (!document.hidden) render();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     render();
-    document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(frame); else render(); });
   } catch (error) {
     console.warn('WebGL scene unavailable; the editorial fallback remains active.', error);
   }
