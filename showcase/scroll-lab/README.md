@@ -36,3 +36,7 @@ Original project code in this folder is released under the MIT License. Third-pa
 ## Inspiration and attribution
 
 The implementation is original. The architecture follows public, documented integration patterns from [Lenis](https://github.com/darkroomengineering/lenis) and [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/). No third-party website source, proprietary assets, or brand identity has been copied.
+
+## Design research notes
+
+The portfolio motion language was informed by the accessible free MotionSites prompt **3D Jack Portfolio** (oversized type, moving project ribbon, staggered reveals, and project storytelling). The reel in this repository is independently authored with original CSS-generated visuals and links to the three original experiments. Premium MotionSites entries were reviewed only as catalogue metadata where access was restricted; no locked prompt text, source code, or paid media was extracted or reproduced.
