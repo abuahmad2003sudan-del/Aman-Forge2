@@ -1,0 +1,25 @@
+name: Quote Flow Checks
+
+on:
+  push:
+    paths:
+      - 'showcase/quote-flow/**'
+      - '.github/workflows/quote-flow.yml'
+  pull_request:
+    paths:
+      - 'showcase/quote-flow/**'
+      - '.github/workflows/quote-flow.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check concept page structure and JavaScript
+        run: node showcase/quote-flow/scripts/check.mjs
