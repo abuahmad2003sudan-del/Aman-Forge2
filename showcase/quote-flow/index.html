@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b0b">
+<meta name="description" content="Aman Tech concept demonstration: a mobile-first interactive product selector that turns complex product choices into a clear, shareable quote brief.">
+<title>FRAME — Interactive Product Experience | Aman Tech Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090b0b;--panel:#111615;--panel2:#171d1a;--ink:#f0eee8;--muted:#929a92;--line:rgba(240,238,232,.13);--copper:#c58e69;--acid:#d8f08a;--sans:Manrope,Arial,sans-serif;--mono:"DM Mono",monospace;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 14%,rgba(94,117,95,.15),transparent 34%),var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.skip-link{position:absolute;left:-999px;top:1rem;z-index:100;background:var(--acid);color:#10120d;padding:12px;font:10px var(--mono)}.skip-link:focus{left:1rem}button,input{font:inherit}button{cursor:pointer}::selection{background:var(--acid);color:#10120d}.wrap{width:min(1380px,92vw);margin:auto}.mono{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.06em;font-size:15px}.brand-mark{width:31px;height:31px;border:1px solid var(--copper);border-radius:50%;display:grid;place-items:center;color:var(--copper);font:italic 18px var(--serif)}.brand span{color:var(--copper);font-weight:500}.top-link{font:9px var(--mono);letter-spacing:.15em;color:var(--muted)}.top-cta{font:9px var(--mono);letter-spacing:.1em;border-bottom:1px solid var(--copper);padding:9px 0;color:var(--ink)}
+.hero{padding:64px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:30px}.eyebrow{display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 15px #d8f08a88}.hero h1{font-size:clamp(48px,8vw,112px);line-height:.86;letter-spacing:-.095em;font-weight:600;margin:25px 0 0}.hero h1 em{font-family:var(--serif);font-weight:500;color:var(--copper)}.hero-copy{max-width:390px;color:#b6bcb4;font-size:14px;line-height:1.85;justify-self:end}.hero-copy strong{color:var(--ink);font-weight:600}.disclaimer{display:inline-flex;gap:9px;align-items:center;border:1px solid rgba(216,240,138,.24);background:rgba(216,240,138,.05);padding:9px 12px;margin-top:20px;color:#d3e6aa;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.studio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:14px;align-items:stretch}.viewer,.config{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 42%),var(--panel);min-width:0}.viewer{position:relative;min-height:560px;overflow:hidden}.viewer-head{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);position:relative;z-index:2}.viewer-head .state{color:var(--acid)}#viewport{position:absolute;inset:56px 0 76px;background:radial-gradient(ellipse at 50% 56%,#28362f 0%,#151c18 40%,#101412 76%);overflow:hidden}#scene{width:100%;height:100%;display:block;touch-action:pan-y}#viewport:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,11,.05),transparent 50%,rgba(9,11,11,.45));pointer-events:none}.view-note{position:absolute;bottom:93px;left:22px;z-index:2;color:#c4c9c0;font:9px var(--mono);letter-spacing:.12em}.measure{position:absolute;right:18px;top:18px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:5px;color:#eef0e8;font:9px var(--mono);letter-spacing:.1em;text-shadow:0 1px 10px #000}.measure span:last-child{color:#b6c4b5}.fallback{position:absolute;inset:15% 18%;display:none;align-items:center;justify-content:center}.fallback-window{position:relative;width:100%;height:70%;border:12px solid #4b5850;box-shadow:0 25px 60px #0008;display:grid;grid-template-columns:1fr 1fr;background:#a8bec0}.fallback-window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;background:#4b5850;transform:translateX(-50%)}.fallback-window:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff3,transparent 45%,#fff1)}.viewer-foot{position:absolute;bottom:0;left:0;right:0;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-top:1px solid var(--line);background:#0e1311d9;z-index:3}.viewer-foot strong{display:block;font-size:13px;letter-spacing:-.03em}.viewer-foot small{display:block;margin-top:5px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}.drag-hint{font:9px var(--mono);color:var(--muted);letter-spacing:.1em}
+.config{padding:0 22px 22px}.config-head{height:56px;margin:0 -22px 0;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.config-head span:last-child{color:var(--copper)}.group{padding:20px 0;border-bottom:1px solid var(--line)}.group:last-of-type{border-bottom:0}.group-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.group-title strong{font-size:13px;font-weight:600}.group-title span{font:9px var(--mono);color:var(--muted);letter-spacing:.08em}.dimension-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dimension{background:#0d1210;border:1px solid var(--line);padding:12px}.dimension label{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.dimension output{color:var(--ink);font-size:12px}.dimension input{width:100%;margin:14px 0 2px;accent-color:var(--acid)}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{border:1px solid var(--line);background:#0d1210;color:#b9c0b8;border-radius:2px;padding:10px 12px;font-size:10px;letter-spacing:.02em;transition:.2s}.choice[aria-pressed="true"]{border-color:var(--acid);background:rgba(216,240,138,.08);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(216,240,138,.08)}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid transparent;padding:0;background:var(--swatch);box-shadow:inset 0 0 0 1px #ffffff55}.swatch[aria-pressed="true"]{outline:1px solid var(--acid);outline-offset:3px}.swatch-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.swatch-name{font:9px var(--mono);color:var(--muted);letter-spacing:.08em}.toggle-list{display:grid;gap:8px}.toggle{display:flex;gap:10px;align-items:center;color:#c6cbc4;font-size:11px}.toggle input{accent-color:var(--acid);width:15px;height:15px}.spec-card{margin-top:18px;padding:16px;background:#0b100e;border:1px solid rgba(197,142,105,.28)}.spec-top{display:flex;justify-content:space-between;gap:15px}.spec-top strong{font-size:13px}.spec-ref{font:9px var(--mono);color:var(--copper);letter-spacing:.08em}.spec-lines{display:grid;grid-template-columns:1fr 1fr;gap:9px 15px;margin:16px 0;color:var(--muted);font:9px var(--mono);letter-spacing:.04em}.spec-lines b{display:block;color:var(--ink);font:11px var(--sans);margin-top:5px}.spec-actions{display:flex;gap:8px}.btn{border:1px solid var(--line);padding:13px 14px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);flex:1}.btn.primary{background:var(--acid);color:#10130c;border-color:var(--acid);font-weight:500}.btn:hover{border-color:var(--copper)}.btn.primary:hover{background:#e6f7b0;border-color:#e6f7b0}.feedback{min-height:18px;color:var(--acid);font:9px var(--mono);margin-top:10px;letter-spacing:.04em}
+.value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0 70px}.value{padding:22px;background:#101512}.value b{display:block;font-size:12px;margin-bottom:7px}.value p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}.end{padding:0 0 44px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}.end a{color:var(--ink);border-bottom:1px solid var(--copper);padding-bottom:4px}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:18px}.hero-copy{justify-self:start;max-width:560px}.studio{grid-template-columns:1fr}.viewer{min-height:470px}#viewport{bottom:76px}.config{padding-bottom:20px}.value-strip{margin-bottom:45px}}
+@media(max-width:560px){.wrap{width:91vw}.topbar{height:68px}.top-link{display:none}.top-cta{font-size:8px}.hero{padding:46px 0 30px}.hero h1{font-size:clamp(47px,14vw,76px)}.hero-copy{font-size:12px}.viewer{min-height:390px}.viewer-head{padding:0 14px}.viewer-foot{padding:0 14px}.drag-hint{display:none}.config{padding-left:14px;padding-right:14px}.config-head{margin-left:-14px;margin-right:-14px;padding:0 14px}.group{padding:17px 0}.choice{padding:10px}.spec-actions{flex-direction:column}.value-strip{grid-template-columns:1fr}.value{padding:16px}.end{display:block;line-height:2.2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">A</span> AMAN<span>TECH</span></a>
+  <div class="top-link">PRODUCT EXPERIENCE / CONCEPT 001</div>
+  <a class="top-cta" href="https://wa.me/249912985608?text=I%27d%20like%20to%20explore%20a%20product%20experience%20for%20my%20business.">BUILD A SYSTEM LIKE THIS ↗</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow mono"><i class="dot"></i> INTERACTIVE SALES EXPERIENCE <span> / 001</span></div>
+    <h1>FRAME / <em>made clear.</em></h1>
+  </div>
+  <div class="hero-copy">
+    <strong>Complex products should be easier to choose.</strong> Explore a configurable window system, compare the options, and turn the final selection into a clean specification brief your sales team can actually use.
+    <div class="disclaimer">Speculative concept · not a client project</div>
+  </div>
+</section>
+<section class="studio" aria-label="Interactive product configurator">
+  <div class="viewer">
+    <div class="viewer-head"><span class="mono">LIVE PRODUCT MODEL</span><span class="mono state">WEBGL / ACTIVE</span></div>
+    <div id="viewport">
+      <canvas id="scene" aria-label="Interactive three-dimensional window product preview"></canvas>
+      <div class="measure"><span id="measure-size">1800 × 1200 MM</span><span id="measure-type">DOUBLE SLIDING / FRONT</span></div>
+      <div class="view-note">DRAG TO ROTATE · PINCH / SCROLL TO EXPLORE</div>
+      <div class="fallback" id="fallback" aria-hidden="true"><div class="fallback-window"></div></div>
+    </div>
+    <div class="viewer-foot"><div><strong>FRAME 02 / MODULAR SERIES</strong><small>ILLUSTRATIVE MODEL · DIMENSIONS IN MM</small></div><span class="drag-hint">↔ DRAG MODEL</span></div>
+  </div>
+  <div class="config">
+    <div class="config-head"><span class="mono">CONFIGURE YOUR SPECIFICATION</span><span class="mono">STEP 01—04</span></div>
+    <div class="group">
+      <div class="group-title"><strong>01 / Dimensions</strong><span>ADJUST TO FIT</span></div>
+      <div class="dimension-grid">
+        <div class="dimension"><label for="width">Width <output id="width-value">1800</output></label><input id="width" type="range" min="900" max="3000" step="50" value="1800"></div>
+        <div class="dimension"><label for="height">Height <output id="height-value">1200</output></label><input id="height" type="range" min="600" max="2200" step="50" value="1200"></div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-title"><strong>02 / Opening style</strong><span>SELECT ONE</span></div>
+      <div class="choices" data-choice="opening">
+        <button class="choice" data-value="Fixed" aria-pressed="false">Fixed</button>
+        <button class="choice" data-value="Double sliding" aria-pressed="true">Double sliding</button>
+        <button class="choice" data-value="Casement" aria-pressed="false">Casement</button>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-title"><strong>03 / Frame finish</strong><span>POWDER COAT</span></div>
+      <div class="swatch-label" data-choice="finish">
+        <button class="swatch" style="--swatch:#26312d" data-value="Graphite" aria-label="Graphite finish" aria-pressed="true"></button>
+        <button class="swatch" style="--swatch:#9b7455" data-value="Bronze" aria-label="Bronze finish" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#dedbd0" data-value="Warm white" aria-label="Warm white finish" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#53616b" data-value="Slate" aria-label="Slate finish" aria-pressed="false"></button>
+        <span class="swatch-name" id="finish-name">GRAPHITE</span>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-title"><strong>04 / Glass & upgrades</strong><span>OPTIONAL</span></div>
+      <div class="choices" data-choice="glass">
+        <button class="choice" data-value="Clear" aria-pressed="true">Clear</button>
+        <button class="choice" data-value="Solar control" aria-pressed="false">Solar control</button>
+        <button class="choice" data-value="Frosted" aria-pressed="false">Frosted</button>
+      </div>
+      <div class="toggle-list" style="margin-top:14px">
+        <label class="toggle"><input type="checkbox" id="screen"> Integrated insect screen</label>
+        <label class="toggle"><input type="checkbox" id="acoustic"> Acoustic glazing upgrade</label>
+        <label class="toggle"><input type="checkbox" id="security"> Multi-point security lock</label>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-top"><strong>YOUR CONFIGURATION</strong><span class="spec-ref" id="ref">AT / F-2048</span></div>
+      <div class="spec-lines">
+        <div>SIZE<b id="spec-size">1800 × 1200 mm</b></div>
+        <div>OPENING<b id="spec-opening">Double sliding</b></div>
+        <div>FRAME<b id="spec-finish">Graphite</b></div>
+        <div>GLASS<b id="spec-glass">Clear</b></div>
+        <div>UPGRADES<b id="spec-upgrades">None selected</b></div>
+        <div>STATUS<b>Ready for review</b></div>
+      </div>
+      <div class="spec-actions">
+        <button class="btn" id="copy-spec">COPY SPECIFICATION</button>
+        <a class="btn primary" id="build-cta" href="https://wa.me/249912985608?text=I%27d%20like%20to%20build%20a%20similar%20interactive%20sales%20experience%20for%20my%20products.">BUILD A SYSTEM ↗</a>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite">Concept mode — no live prices or production rules are connected.</div>
+    </div>
+  </div>
+</section>
+<section class="value-strip" aria-label="System benefits">
+  <div class="value"><b>Make choices tangible.</b><p>Show finishes, dimensions and options in a visual interface instead of a long static list.</p></div>
+  <div class="value"><b>Capture a better brief.</b><p>Turn product selections into a structured summary before the first sales conversation.</p></div>
+  <div class="value"><b>Keep the final say human.</b><p>Connect verified product rules and pricing only after the manufacturer approves the specification.</p></div>
+</section>
+</main>
+<footer class="end"><span>AMAN TECH / INTERACTIVE PRODUCT SYSTEMS</span><span>ORIGINAL CONCEPT DEMONSTRATION · 2026</span><a href="https://github.com/abuahmad2003sudan-del/Aman-Forge2">EXPLORE THE LAB ↗</a></footer>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const $ = (id) => document.getElementById(id);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = $('scene');
+const viewport = $('viewport');
+let renderer, scene, camera, product, frameMaterial, glassMaterial, raf = 0;
+let pointerDown = false, lastX = 0, lastY = 0, targetRotationY = -.28, targetRotationX = -.08;
+let state = { width:1800, height:1200, opening:'Double sliding', finish:'Graphite', glass:'Clear', screen:false, acoustic:false, security:false };
+const finishes = { Graphite:0x26312d, Bronze:0x9b7455, 'Warm white':0xdedbd0, Slate:0x53616b };
+const glassTints = { Clear:0x9bbbc3, 'Solar control':0x526f7b, Frosted:0xc4d0cd };
+
+function addBox(parent, w, h, d, x, y, z, material) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function buildProduct() {
+  if (!scene) return;
+  if (product) {
+    scene.remove(product);
+    const oldMaterials = new Set();
+    product.traverse(o=>{ if(o.geometry)o.geometry.dispose(); if(o.material) (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>oldMaterials.add(m)); });
+    oldMaterials.forEach(m=>m.dispose());
+  }
+  product = new THREE.Group();
+  const ratio = state.width / Math.max(1,state.height);
+  const w = THREE.MathUtils.clamp(3.6 * (ratio / 1.5), 2.35, 4.5);
+  const h = THREE.MathUtils.clamp(2.55 * (state.height / 1200), 1.45, 3.4);
+  const t = .12;
+  frameMaterial = new THREE.MeshStandardMaterial({color:finishes[state.finish],metalness:.7,roughness:.3});
+  glassMaterial = new THREE.MeshPhysicalMaterial({color:glassTints[state.glass],metalness:.08,roughness:state.glass==='Frosted'?.62:.12,transmission:state.glass==='Frosted'?.05:.22,transparent:true,opacity:state.glass==='Frosted'?.76:.52,thickness:.08,side:THREE.DoubleSide});
+  // Outer frame, built from separate beams so the product can be reconfigured.
+  addBox(product,w,t,.22,0,h/2,0,frameMaterial);
+  addBox(product,w,t,.22,0,-h/2,0,frameMaterial);
+  addBox(product,t,h,.22,-w/2,0,0,frameMaterial);
+  addBox(product,t,h,.22,w/2,0,0,frameMaterial);
+  const innerW=w-2*t, innerH=h-2*t;
+  const paneZ=.015;
+  if(state.opening==='Double sliding'){
+    addBox(product,t,innerH,.16,0,0,.03,frameMaterial);
+    const paneW=innerW/2-.045;
+    const left=new THREE.Mesh(new THREE.PlaneGeometry(paneW,innerH-.03),glassMaterial);left.position.set(-paneW/2-t/2,0,paneZ);product.add(left);
+    const right=new THREE.Mesh(new THREE.PlaneGeometry(paneW,innerH-.03),glassMaterial);right.position.set(paneW/2+t/2,0,paneZ);product.add(right);
+    addBox(product,.035,innerH*.34,.1,-.09,-.02,.13,frameMaterial);
+    addBox(product,.035,innerH*.34,.1,.09,-.02,.13,frameMaterial);
+    addBox(product,innerW*.45,.045,.12,-innerW*.25,-h*.23,.12,frameMaterial);
+    addBox(product,innerW*.45,.045,.12,innerW*.25,-h*.23,.12,frameMaterial);
+  } else {
+    const pane=new THREE.Mesh(new THREE.PlaneGeometry(innerW-.035,innerH-.035),glassMaterial);pane.position.z=paneZ;product.add(pane);
+    if(state.opening==='Casement'){
+      addBox(product,.04,innerH*.3,.11,w*.34,0,.13,frameMaterial);
+      const hinge=new THREE.Mesh(new THREE.TorusGeometry(.08,.018,8,24),frameMaterial);hinge.position.set(-w*.42,h*.28,.14);product.add(hinge);
+    }
+  }
+  // Small realistic sill and a subtle rear shadow frame.
+  addBox(product,w+.16,.08,.34,0,-h/2-.035,-.08,new THREE.MeshStandardMaterial({color:0x151b18,metalness:.35,roughness:.55}));
+  if(state.security){ addBox(product,.055,.25,.08,w*.37,-h*.12,.16,new THREE.MeshStandardMaterial({color:0xc58e69,metalness:.8,roughness:.22})); }
+  if(state.screen){
+    const screenMat=new THREE.MeshBasicMaterial({color:0xc5d0c6,transparent:true,opacity:.13,side:THREE.DoubleSide,wireframe:true});
+    const screen=new THREE.Mesh(new THREE.PlaneGeometry(innerW-.08,innerH-.08),screenMat);screen.position.set(0,0,-.045);product.add(screen);
+  }
+  product.rotation.set(targetRotationX,targetRotationY,0);
+  scene.add(product);
+  $('measure-size').textContent=`${state.width} × ${state.height} MM`;
+  $('measure-type').textContent=`${state.opening.toUpperCase()} / FRONT`;
+}
+
+function init3D(){
+  try{
+    renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(4.7,3.0,7.5);camera.lookAt(0,0,0);
+    scene.add(new THREE.HemisphereLight(0xdce9df,0x26312b,2.0));
+    const key=new THREE.DirectionalLight(0xffe2c3,3.1);key.position.set(-4,6,5);key.castShadow=true;scene.add(key);
+    const rim=new THREE.DirectionalLight(0xb9d4ca,1.8);rim.position.set(4,2,-4);scene.add(rim);
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x111815,roughness:.9,metalness:.05}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.55;floor.receiveShadow=true;scene.add(floor);
+    const grid=new THREE.GridHelper(18,36,0x52665a,0x28352d);grid.position.y=-1.54;grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
+    buildProduct();
+    const resize=()=>{const w=viewport.clientWidth,h=viewport.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();if(reducedMotion)renderer.render(scene,camera);};
+    new ResizeObserver(resize).observe(viewport);resize();
+    $('fallback').style.display='none';document.querySelector('.viewer-head .state').textContent='WEBGL / ACTIVE';
+    const frame=()=>{raf=requestAnimationFrame(frame);if(!pointerDown&&!reducedMotion)targetRotationY+=.0007;if(product){product.rotation.y+=(targetRotationY-product.rotation.y)*.06;product.rotation.x+=(targetRotationX-product.rotation.x)*.06;}renderer.render(scene,camera);};
+    if(!reducedMotion) frame(); else renderer.render(scene,camera);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reducedMotion)frame()});
+    canvas.addEventListener('pointerdown',e=>{pointerDown=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+    canvas.addEventListener('pointermove',e=>{if(!pointerDown)return;targetRotationY+=(e.clientX-lastX)*.008;targetRotationX=THREE.MathUtils.clamp(targetRotationX+(e.clientY-lastY)*.004,-.6,.45);lastX=e.clientX;lastY=e.clientY;if(reducedMotion&&product){product.rotation.y=targetRotationY;product.rotation.x=targetRotationX;renderer.render(scene,camera);}});
+    const release=()=>{pointerDown=false};canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+    canvas.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=THREE.MathUtils.clamp(camera.position.z+e.deltaY*.004,5,11)},{passive:false});
+    document.querySelector('.viewer-head .state').textContent='WEBGL / ACTIVE';
+  }catch(error){
+    console.warn('WebGL unavailable; showing static product fallback.',error);
+    canvas.style.display='none';$('fallback').style.display='flex';document.querySelector('.viewer-head .state').textContent='STATIC / FALLBACK';
+  }
+}
+
+function summaryText(){
+ const upgrades=[state.screen?'Insect screen':null,state.acoustic?'Acoustic glazing':null,state.security?'Multi-point lock':null].filter(Boolean);
+ const ref='AT-F2048';
+ return [
+  'AMAN TECH — FRAME 02 CONFIGURATION',
+  `Reference: ${ref}`,
+  `Dimensions: ${state.width} × ${state.height} mm`,
+  `Opening: ${state.opening}`,
+  `Frame finish: ${state.finish}`,
+  `Glass: ${state.glass}`,
+  `Upgrades: ${upgrades.length?upgrades.join(', '):'None selected'}`,
+  'Note: Concept demonstration only. Manufacturer must confirm product compatibility, engineering and final pricing.'
+ ].join('\n');
+}
+function updateSpec(){
+ const upgrades=[state.screen?'Insect screen':null,state.acoustic?'Acoustic glazing':null,state.security?'Multi-point lock':null].filter(Boolean);
+ $('width-value').textContent=state.width;$('height-value').textContent=state.height;
+ $('spec-size').textContent=`${state.width} × ${state.height} mm`;
+ $('spec-opening').textContent=state.opening;$('spec-finish').textContent=state.finish;$('spec-glass').textContent=state.glass;
+ $('spec-upgrades').textContent=upgrades.length?upgrades.join(', '):'None selected';
+ $('finish-name').textContent=state.finish.toUpperCase();
+ buildProduct();
+}
+function setChoice(button){
+ const group=button.closest('[data-choice]');
+ group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ state[group.dataset.choice]=button.dataset.value;
+ updateSpec();
+}
+document.querySelectorAll('[data-choice="opening"] button,[data-choice="glass"] button,[data-choice="finish"] button').forEach(button=>button.addEventListener('click',()=>setChoice(button)));
+$('width').addEventListener('input',e=>{state.width=Number(e.target.value);updateSpec()});
+$('height').addEventListener('input',e=>{state.height=Number(e.target.value);updateSpec()});
+$('screen').addEventListener('change',e=>{state.screen=e.target.checked;updateSpec()});
+$('acoustic').addEventListener('change',e=>{state.acoustic=e.target.checked;updateSpec()});
+$('security').addEventListener('change',e=>{state.security=e.target.checked;updateSpec()});
+$('copy-spec').addEventListener('click',async()=>{
+ const text=summaryText();
+ try{await navigator.clipboard.writeText(text);$('feedback').textContent='Specification copied. This demo is ready to share.'}
+ catch(error){const box=document.createElement('textarea');box.value=text;document.body.appendChild(box);box.select();const ok=document.execCommand('copy');box.remove();$('feedback').textContent=ok?'Specification copied.':'Copy unavailable on this device — review the summary above.'}
+});
+init3D();updateSpec();
+</script>
+</body>
+</html>
